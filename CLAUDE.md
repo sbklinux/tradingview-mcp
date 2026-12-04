@@ -127,3 +127,14 @@ Claude Code ←→ MCP Server (stdio) ←→ CDP (localhost:9222) ←→ Trading
 ```
 
 Pine graphics path: `study._graphics._primitivesCollection.dwglines.get('lines').get(false)._primitivesDataById`
+
+## XAUUSD Analysis Skill
+
+Project skill `xauusd-analysis` (`.claude/skills/xauusd-analysis/`) analyzes XAUUSD from live chart data in four modes:
+
+- `/xauusd-analysis basic`: market structure, supply/demand, price action (M30 + M15)
+- `/xauusd-analysis scalp`: M15 zone + M5 trigger, position risk (asks for balance, risk %, pip definition, max stop)
+- `/xauusd-analysis setup`: SMC validation of an intended BUY or SELL (asks for symbol and direction)
+- `/xauusd-analysis position`: review of an open position (needs a screenshot or verified details)
+
+Final status is BUY SETUP / SELL SETUP / WAIT / NO TRADE, with TP1 at RR 1:1.5 and TP2 at RR 1:2 computed from the actual entry and SL. Helper scripts: `indicators.mjs` (EMA/RSI/ATR, structure, S/R) and `smc.mjs` (FVG, BOS/CHoCH, order blocks, liquidity). After `chart_set_timeframe`, verify the bar spacing matches the timeframe before using OHLCV (a TradingView popup can block the chart from reloading). The skill is analysis-only: never execute trades (`replay_trade`, broker panel clicks). All prices must come from tool output.
