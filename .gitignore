@@ -1,4 +1,7 @@
 node_modules/
+.env
+__pycache__/
+scripts/mt5-notifier/state.json
 screenshots/
 scripts/current.pine
 temp_*
